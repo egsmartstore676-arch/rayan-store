@@ -1,0 +1,49 @@
+name: Deploy Rayan Store to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Extract store
+        run: |
+          mkdir -p extracted _site
+          unzip -q rayan-store.zip -d extracted
+          python3 - <<'PY'
+          import os, shutil, pathlib
+          root = pathlib.Path('extracted')
+          indexes = sorted(root.rglob('index.html'), key=lambda p: len(p.parts))
+          if not indexes:
+              raise SystemExit('index.html not found in zip')
+          src = indexes[0].parent
+          print('Publishing from:', src)
+          for item in src.iterdir():
+              dest = pathlib.Path('_site') / item.name
+              if item.is_dir():
+                  shutil.copytree(item, dest, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(item, dest)
+          pathlib.Path('_site/.nojekyll').touch()
+          PY
+          ls -la _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

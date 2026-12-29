@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة ريان | RAYAN</title>
+<meta name="description" content="مكتبة ريان — أدوات مدرسية ومكتبية، هدايا وألعاب، إكسسوارات. للاستفسار سيب تعليق أو ابعت خاص.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f1e6;color:#3b2416}
+header{background:linear-gradient(135deg,#2e1a0e,#5a3a1e);color:#f3d98b;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #c9a24b}
+header h1{font-size:22px}
+header p{font-size:13px;color:#e8cf9a}
+.hero{position:relative}
+.hero img{width:100%;max-height:340px;object-fit:cover;display:block}
+.hero .cap{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(46,26,14,.92) 45%);text-shadow:0 1px 4px #000;color:#fff;padding:34px 16px 14px;text-align:center}
+.hero .cap b{font-size:24px;color:#f3d98b}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.search{width:100%;padding:13px 16px;border:2px solid #c9a24b;border-radius:14px;font-size:16px;background:#fff;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1.5px solid #c9a24b;background:#fff;color:#5a3a1e;font-size:15px;cursor:pointer}
+.chip.on{background:#5a3a1e;color:#f3d98b}
+.count{color:#8a6a45;font-size:14px;margin:4px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(59,36,22,.12);cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.card .b{padding:10px 12px}
+.card h3{font-size:15px;line-height:1.5;min-height:44px}
+.card .cat{font-size:12px;color:#b08a3e}
+.card .ask{font-size:13px;margin-top:8px;background:#f7f1e6;border:1px solid #e3cf9f;color:#5a3a1e;border-radius:10px;padding:8px;text-align:center;font-size:14px;font-weight:600}
+.empty{text-align:center;padding:50px 10px;color:#8a6a45;font-size:17px}
+footer{background:#2e1a0e;color:#e8cf9a;text-align:center;padding:26px 16px;margin-top:30px;line-height:2}
+footer b{color:#f3d98b;font-size:19px}
+.modal{position:fixed;inset:0;background:rgba(30,18,8,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.box img{width:100%;display:block}
+.box .b{padding:18px}
+.box h2{font-size:21px;margin-bottom:6px}
+.box .cat{color:#b08a3e;font-size:14px;margin-bottom:12px}
+.box p{line-height:1.9;color:#5a4632}
+.btn{display:block;text-align:center;background:#5a3a1e;color:#f3d98b;text-decoration:none;padding:14px;border-radius:14px;font-size:17px;font-weight:700;margin-top:16px}
+.close{position:absolute;top:12px;inset-inline-start:12px;background:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.rel{position:relative}
+.social{display:flex;gap:8px;flex-wrap:wrap}
+header .social{margin-inline-start:auto}
+.sbtn{display:inline-flex;align-items:center;gap:6px;background:#1877f2;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);white-space:nowrap}
+.sbtn.group{background:#c9a24b;color:#2e1a0e}
+footer .social{justify-content:center;margin-top:14px}
+footer .sbtn{font-size:16px;padding:12px 20px}
+@media(max-width:560px){header{flex-wrap:wrap}header .social{margin-inline-start:0;width:100%}header .sbtn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="مكتبة ريان">
+<div><h1>مكتبة ريان</h1><p>أدوات مدرسية ومكتبية • هدايا وألعاب • إكسسوارات</p></div>
+<nav class="social">
+<a class="sbtn" href="https://www.facebook.com/profile.php?id=61598171998144" target="_blank" rel="noopener">📘 صفحتنا على فيسبوك</a>
+<a class="sbtn group" href="https://www.facebook.com/groups/870265927093141/" target="_blank" rel="noopener">👥 جروب مكتبة ريان</a>
+</nav>
+</header>
+<div class="hero">
+<img src="banner.jpg" alt="مكتبة ريان">
+<div class="cap"><b>وصل الجديد وصل الجديد في مكتبة ريان ✨</b><br>عجبك منتج؟ سيب تعليق أو ابعت لنا خاص بصورته وهنرد عليك 💬</div>
+</div>
+<main class="wrap">
+<input class="search" id="q" type="search" placeholder="🔍 دور على منتج... فانوس، مقلمة، ألوان، آلة حاسبة">
+<div class="chips" id="chips"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>مش لاقيين المنتج ده، جرّب كلمة تانية 🌟</div>
+</main>
+<footer id="footer">
+<b>مكتبة ريان</b><br>
+📍 الروضة امتداد ملعب الشافعي<br>
+للاستفسار سيب تعليق أو ابعت لنا خاص واتساب أو مسنجر بصورة المنتج وهنرد عليك 💬
+<nav class="social">
+<a class="sbtn" href="https://www.facebook.com/profile.php?id=61598171998144" target="_blank" rel="noopener">📘 صفحتنا على فيسبوك</a>
+<a class="sbtn group" href="https://www.facebook.com/groups/870265927093141/" target="_blank" rel="noopener">👥 جروب مكتبة ريان</a>
+</nav>
+</footer>
+<div class="modal" id="modal">
+<div class="box rel">
+<button class="close" onclick="closeModal()">✕</button>
+<img id="mimg" alt="">
+<div class="b">
+<h2 id="mname"></h2>
+<div class="cat" id="mcat"></div>
+<p>للاستفسار عن المنتج ده سيب تعليق أو ابعت لنا خاص واتساب أو مسنجر بصورته، وهنرد عليك 💬</p>
+<a class="btn" href="https://www.facebook.com/profile.php?id=61598171998144" target="_blank" rel="noopener">كلمنا على صفحة مكتبة ريان</a>
+</div>
+</div>
+</div>
+<script>
+const PRODUCTS=[
+ {
+  "id": 1,
+  "name": "تحفة أميرة في صدفة",
+  "cat": "رمضان وهدايا",
+  "img": "images/p001.jpg"
+ },
+ {
+  "id": 2,
+  "name": "تحفة هالو كيتي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p002.jpg"
+ },
+ {
+  "id": 3,
+  "name": "تحفة أميرة على هلال رمضان",
+  "cat": "رمضان وهدايا",
+  "img": "images/p003.jpg"
+ },
+ {
+  "id": 4,
+  "name": "فانوس رمضان أسود",
+  "cat": "رمضان وهدايا",
+  "img": "images/p004.jpg"
+ },
+ {
+  "id": 5,
+  "name": "مروحة ستيتش",
+  "cat": "ألعاب",
+  "img": "images/p005.jpg"
+ },
+ {
+  "id": 6,
+  "name": "مروحة بطوط",
+  "cat": "ألعاب",
+  "img": "images/p006.jpg"
+ },
+ {
+  "id": 7,
+  "name": "فانوس رمضان أسود مزخرف",
+  "cat": "رمضان وهدايا",
+  "img": "images/p007.jpg"
+ },
+ {
+  "id": 8,
+  "name": "فانوس رمضان أسود صغير",
+  "cat": "رمضان وهدايا",
+  "img": "images/p008.jpg"
+ },
+ {
+  "id": 9,
+  "name": "فانوس رمضان معدني",
+  "cat": "رمضان وهدايا",
+  "img": "images/p009.jpg"
+ },
+ {
+  "id": 10,
+  "name": "فانوس رمضان أبيض",
+  "cat": "رمضان وهدايا",
+  "img": "images/p010.jpg"
+ },
+ {
+  "id": 11,
+  "name": "تحفة أميرة في لمبة ذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p011.jpg"
+ },
+ {
+  "id": 12,
+  "name": "حامل مصحف هلال خشبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p012.jpg"
+ },
+ {
+  "id": 13,
+  "name": "فانوس هرمي أسود وذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p013.jpg"
+ },
+ {
+  "id": 14,
+  "name": "تحفة أميرة في لمبة نحاسي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p014.jpg"
+ },
+ {
+  "id": 15,
+  "name": "فانوس رمضان ذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p015.jpg"
+ },
+ {
+  "id": 16,
+  "name": "فانوس ذهبي بقبة",
+  "cat": "رمضان وهدايا",
+  "img": "images/p016.jpg"
+ },
+ {
+  "id": 17,
+  "name": "حامل مصحف هلال أحمر",
+  "cat": "رمضان وهدايا",
+  "img": "images/p017.jpg"
+ },
+ {
+  "id": 18,
+  "name": "فانوس رمضان ذهبي كبير",
+  "cat": "رمضان وهدايا",
+  "img": "images/p018.jpg"
+ },
+ {
+  "id": 19,
+  "name": "فانوس رمضان ذهبي صغير",
+  "cat": "رمضان وهدايا",
+  "img": "images/p019.jpg"
+ },
+ {
+  "id": 20,
+  "name": "حامل مصحف فضي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p020.jpg"
+ },
+ {
+  "id": 21,
+  "name": "فانوس ذهبي مزخرف",
+  "cat": "رمضان وهدايا",
+  "img": "images/p021.jpg"
+ },
+ {
+  "id": 22,
+  "name": "فانوس هرمي أسود",
+  "cat": "رمضان وهدايا",
+  "img": "images/p022.jpg"
+ },
+ {
+  "id": 23,
+  "name": "فانوس رمضان كريم ذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p023.jpg"
+ },
+ {
+  "id": 24,
+  "name": "علبة معدنية مزخرفة",
+  "cat": "رمضان وهدايا",
+  "img": "images/p024.jpg"
+ },
+ {
+  "id": 25,
+  "name": "بوكس تهادوا تحابوا",
+  "cat": "رمضان وهدايا",
+  "img": "images/p025.jpg"
+ },
+ {
+  "id": 26,
+  "name": "مبخرة مزخرفة ذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p026.jpg"
+ },
+ {
+  "id": 27,
+  "name": "مجسم مسجد خشبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p027.jpg"
+ },
+ {
+  "id": 28,
+  "name": "بلانشيت ماي ميلودي",
+  "cat": "أدوات مدرسية",
+  "img": "images/p028.jpg"
+ },
+ {
+  "id": 29,
+  "name": "بلانشيت سينامورول",
+  "cat": "أدوات مدرسية",
+  "img": "images/p029.jpg"
+ },
+ {
+  "id": 30,
+  "name": "ميدالية دب شفافة",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p030.jpg"
+ },
+ {
+  "id": 31,
+  "name": "آلة حاسبة كاسيو",
+  "cat": "آلات حاسبة",
+  "img": "images/p031.jpg"
+ },
+ {
+  "id": 32,
+  "name": "توك شعر ملونة",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p032.jpg"
+ },
+ {
+  "id": 33,
+  "name": "ميدالية أرنب شفافة",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p033.jpg"
+ },
+ {
+  "id": 34,
+  "name": "بلانشيت بنت بالجيتار",
+  "cat": "أدوات مدرسية",
+  "img": "images/p034.jpg"
+ },
+ {
+  "id": 35,
+  "name": "شريط لاصق ملون",
+  "cat": "أدوات مدرسية",
+  "img": "images/p035.jpg"
+ },
+ {
+  "id": 36,
+  "name": "عربية لعبة",
+  "cat": "ألعاب",
+  "img": "images/p036.jpg"
+ },
+ {
+  "id": 37,
+  "name": "بلانشيت ستيتش",
+  "cat": "أدوات مدرسية",
+  "img": "images/p037.jpg"
+ },
+ {
+  "id": 38,
+  "name": "بلانشيت سبايدرمان",
+  "cat": "أدوات مدرسية",
+  "img": "images/p038.jpg"
+ },
+ {
+  "id": 39,
+  "name": "بلانشيت سبايدرمان أحمر",
+  "cat": "أدوات مدرسية",
+  "img": "images/p039.jpg"
+ },
+ {
+  "id": 40,
+  "name": "ميداليات شخصيات كيوت",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p040.jpg"
+ },
+ {
+  "id": 41,
+  "name": "طقم هندسة أخضر",
+  "cat": "أدوات مدرسية",
+  "img": "images/p041.jpg"
+ },
+ {
+  "id": 42,
+  "name": "مقلمة شخصيات كيوت",
+  "cat": "أدوات مدرسية",
+  "img": "images/p042.jpg"
+ },
+ {
+  "id": 43,
+  "name": "طقم هندسة Math Set",
+  "cat": "أدوات مدرسية",
+  "img": "images/p043.jpg"
+ },
+ {
+  "id": 44,
+  "name": "كور تنس ROX",
+  "cat": "ألعاب",
+  "img": "images/p044.jpg"
+ },
+ {
+  "id": 45,
+  "name": "لعبة حيوانات",
+  "cat": "ألعاب",
+  "img": "images/p045.jpg"
+ },
+ {
+  "id": 46,
+  "name": "استيكرات شخصيات",
+  "cat": "أدوات مدرسية",
+  "img": "images/p046.jpg"
+ },
+ {
+  "id": 47,
+  "name": "مسدس لعبة",
+  "cat": "ألعاب",
+  "img": "images/p047.jpg"
+ },
+ {
+  "id": 48,
+  "name": "طقم عناية أطفال",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p048.jpg"
+ },
+ {
+  "id": 49,
+  "name": "قصافات أظافر",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p049.jpg"
+ },
+ {
+  "id": 50,
+  "name": "كرة ضغط ملونة",
+  "cat": "ألعاب",
+  "img": "images/p050.jpg"
+ },
+ {
+  "id": 51,
+  "name": "كرة ملونة",
+  "cat": "ألعاب",
+  "img": "images/p051.jpg"
+ },
+ {
+  "id": 52,
+  "name": "أكياس سلايم ملونة",
+  "cat": "ألعاب",
+  "img": "images/p052.jpg"
+ },
+ {
+  "id": 53,
+  "name": "علبة سلايم",
+  "cat": "ألعاب",
+  "img": "images/p053.jpg"
+ },
+ {
+  "id": 54,
+  "name": "طوق شعر",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p054.jpg"
+ },
+ {
+  "id": 55,
+  "name": "محفظة ستيتش بميدالية",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p055.jpg"
+ },
+ {
+  "id": 56,
+  "name": "فرش رسم",
+  "cat": "أقلام وألوان",
+  "img": "images/p056.jpg"
+ },
+ {
+  "id": 57,
+  "name": "علب ملونة",
+  "cat": "أدوات مدرسية",
+  "img": "images/p057.jpg"
+ },
+ {
+  "id": 58,
+  "name": "كرة ضغط ملونة",
+  "cat": "ألعاب",
+  "img": "images/p058.jpg"
+ },
+ {
+  "id": 59,
+  "name": "ورق ملاحظات لاصق",
+  "cat": "أدوات مدرسية",
+  "img": "images/p059.jpg"
+ },
+ {
+  "id": 60,
+  "name": "ألوان مائية باليتة",
+  "cat": "أقلام وألوان",
+  "img": "images/p060.jpg"
+ },
+ {
+  "id": 61,
+  "name": "ألوان مائية",
+  "cat": "أقلام وألوان",
+  "img": "images/p061.jpg"
+ },
+ {
+  "id": 62,
+  "name": "ألوان مائية باليتة ملونة",
+  "cat": "أقلام وألوان",
+  "img": "images/p062.jpg"
+ },
+ {
+  "id": 63,
+  "name": "نجمة ديكور ذهبية",
+  "cat": "رمضان وهدايا",
+  "img": "images/p063.jpg"
+ },
+ {
+  "id": 64,
+  "name": "كتاب تلوين أميرة",
+  "cat": "أقلام وألوان",
+  "img": "images/p064.jpg"
+ },
+ {
+  "id": 65,
+  "name": "مقصات أطفال",
+  "cat": "أدوات مدرسية",
+  "img": "images/p065.jpg"
+ },
+ {
+  "id": 66,
+  "name": "كتاب تلوين",
+  "cat": "أقلام وألوان",
+  "img": "images/p066.jpg"
+ },
+ {
+  "id": 67,
+  "name": "ألوان خشب 24 لون",
+  "cat": "أقلام وألوان",
+  "img": "images/p067.jpg"
+ },
+ {
+  "id": 68,
+  "name": "مقلمة معدنية",
+  "cat": "أدوات مدرسية",
+  "img": "images/p068.jpg"
+ },
+ {
+  "id": 69,
+  "name": "طقم هندسة",
+  "cat": "أدوات مدرسية",
+  "img": "images/p069.jpg"
+ },
+ {
+  "id": 70,
+  "name": "علب معدنية رمضان",
+  "cat": "رمضان وهدايا",
+  "img": "images/p070.jpg"
+ },
+ {
+  "id": 71,
+  "name": "فانوس رمضان ذهبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p071.jpg"
+ },
+ {
+  "id": 72,
+  "name": "مجسم مسجد خشبي",
+  "cat": "رمضان وهدايا",
+  "img": "images/p072.jpg"
+ },
+ {
+  "id": 73,
+  "name": "ميدالية أرنب وردي",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p073.jpg"
+ },
+ {
+  "id": 74,
+  "name": "ميدالية دب",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p074.jpg"
+ },
+ {
+  "id": 75,
+  "name": "ميداليات كيوت",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p075.jpg"
+ },
+ {
+  "id": 76,
+  "name": "طقم عناية أطفال",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p076.jpg"
+ },
+ {
+  "id": 77,
+  "name": "أقلام جاف",
+  "cat": "أقلام وألوان",
+  "img": "images/p077.jpg"
+ },
+ {
+  "id": 78,
+  "name": "مقالم شخصيات كيوت",
+  "cat": "أدوات مدرسية",
+  "img": "images/p078.jpg"
+ },
+ {
+  "id": 79,
+  "name": "استيكرات شخصيات",
+  "cat": "أدوات مدرسية",
+  "img": "images/p079.jpg"
+ },
+ {
+  "id": 80,
+  "name": "شرائط استيكرات شخصيات",
+  "cat": "أدوات مدرسية",
+  "img": "images/p080.jpg"
+ },
+ {
+  "id": 81,
+  "name": "أقلام جاف ملونة",
+  "cat": "أقلام وألوان",
+  "img": "images/p081.jpg"
+ },
+ {
+  "id": 82,
+  "name": "مقلمة دورايمون",
+  "cat": "أدوات مدرسية",
+  "img": "images/p082.jpg"
+ },
+ {
+  "id": 83,
+  "name": "بالونات وورق ملاحظات",
+  "cat": "ألعاب",
+  "img": "images/p083.jpg"
+ },
+ {
+  "id": 84,
+  "name": "أقلام شخصيات",
+  "cat": "أقلام وألوان",
+  "img": "images/p084.jpg"
+ },
+ {
+  "id": 85,
+  "name": "حروف إنجليزية ملونة",
+  "cat": "أدوات مدرسية",
+  "img": "images/p085.jpg"
+ },
+ {
+  "id": 86,
+  "name": "فرش رسم ملونة",
+  "cat": "أقلام وألوان",
+  "img": "images/p086.jpg"
+ },
+ {
+  "id": 87,
+  "name": "ميداليات شخصيات",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p087.jpg"
+ },
+ {
+  "id": 88,
+  "name": "مقالم كيوت",
+  "cat": "أدوات مدرسية",
+  "img": "images/p088.jpg"
+ },
+ {
+  "id": 89,
+  "name": "لعبة مية أتاري",
+  "cat": "ألعاب",
+  "img": "images/p089.jpg"
+ },
+ {
+  "id": 90,
+  "name": "كور تنس ROX",
+  "cat": "ألعاب",
+  "img": "images/p090.jpg"
+ },
+ {
+  "id": 91,
+  "name": "مكعب روبيك",
+  "cat": "ألعاب",
+  "img": "images/p091.jpg"
+ },
+ {
+  "id": 92,
+  "name": "طقم قلم هدية",
+  "cat": "أقلام وألوان",
+  "img": "images/p092.jpg"
+ },
+ {
+  "id": 93,
+  "name": "تشكيلة أدوات مكتبية",
+  "cat": "أدوات مدرسية",
+  "img": "images/p093.jpg"
+ },
+ {
+  "id": 94,
+  "name": "تابلت رسم LCD",
+  "cat": "أدوات مدرسية",
+  "img": "images/p094.jpg"
+ },
+ {
+  "id": 95,
+  "name": "آلة حاسبة",
+  "cat": "آلات حاسبة",
+  "img": "images/p095.jpg"
+ },
+ {
+  "id": 96,
+  "name": "آلة حاسبة مكتبية",
+  "cat": "آلات حاسبة",
+  "img": "images/p096.jpg"
+ },
+ {
+  "id": 97,
+  "name": "آلة حاسبة Caruida",
+  "cat": "آلات حاسبة",
+  "img": "images/p097.jpg"
+ },
+ {
+  "id": 98,
+  "name": "آلة حاسبة KK-402",
+  "cat": "آلات حاسبة",
+  "img": "images/p098.jpg"
+ },
+ {
+  "id": 99,
+  "name": "آلة حاسبة كاسيو علمية",
+  "cat": "آلات حاسبة",
+  "img": "images/p099.jpg"
+ },
+ {
+  "id": 100,
+  "name": "فرخة لعبة مطاطية",
+  "cat": "ألعاب",
+  "img": "images/p100.jpg"
+ },
+ {
+  "id": 101,
+  "name": "أقلام ملونة",
+  "cat": "أقلام وألوان",
+  "img": "images/p101.jpg"
+ },
+ {
+  "id": 102,
+  "name": "أقلام ملونة للأطفال",
+  "cat": "أقلام وألوان",
+  "img": "images/p102.jpg"
+ },
+ {
+  "id": 103,
+  "name": "طقم أدوات مدرسية",
+  "cat": "أدوات مدرسية",
+  "img": "images/p103.jpg"
+ },
+ {
+  "id": 104,
+  "name": "مقصات أطفال",
+  "cat": "أدوات مدرسية",
+  "img": "images/p104.jpg"
+ },
+ {
+  "id": 105,
+  "name": "أقلام جاف",
+  "cat": "أقلام وألوان",
+  "img": "images/p105.jpg"
+ },
+ {
+  "id": 106,
+  "name": "أقلام جاف علبة",
+  "cat": "أقلام وألوان",
+  "img": "images/p106.jpg"
+ },
+ {
+  "id": 107,
+  "name": "أقلام جاف ملونة",
+  "cat": "أقلام وألوان",
+  "img": "images/p107.jpg"
+ },
+ {
+  "id": 108,
+  "name": "أقلام جاف",
+  "cat": "أقلام وألوان",
+  "img": "images/p108.jpg"
+ },
+ {
+  "id": 109,
+  "name": "أدوات هندسة ROXI",
+  "cat": "أدوات مدرسية",
+  "img": "images/p109.jpg"
+ },
+ {
+  "id": 110,
+  "name": "ألوان خشب علبة أسطوانية",
+  "cat": "أقلام وألوان",
+  "img": "images/p110.jpg"
+ },
+ {
+  "id": 111,
+  "name": "ألوان خشب 12 لون",
+  "cat": "أقلام وألوان",
+  "img": "images/p111.jpg"
+ },
+ {
+  "id": 112,
+  "name": "ألوان خشب",
+  "cat": "أقلام وألوان",
+  "img": "images/p112.jpg"
+ },
+ {
+  "id": 113,
+  "name": "عروسة بناتي بنظارة",
+  "cat": "ألعاب",
+  "img": "images/p113.jpg"
+ },
+ {
+  "id": 114,
+  "name": "ألوان مائية باليتة خشبية",
+  "cat": "أقلام وألوان",
+  "img": "images/p114.jpg"
+ },
+ {
+  "id": 115,
+  "name": "برطمانات توك ملونة",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p115.jpg"
+ },
+ {
+  "id": 116,
+  "name": "برطمانات خرز ملون",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p116.jpg"
+ },
+ {
+  "id": 117,
+  "name": "عروسة بناتي وردي",
+  "cat": "ألعاب",
+  "img": "images/p117.jpg"
+ },
+ {
+  "id": 118,
+  "name": "شنطة خرز بناتي",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p118.jpg"
+ },
+ {
+  "id": 119,
+  "name": "علبة توك شعر ملونة",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p119.jpg"
+ },
+ {
+  "id": 120,
+  "name": "علبة خرز وردي",
+  "cat": "إكسسوارات وعناية",
+  "img": "images/p120.jpg"
+ },
+ {
+  "id": 121,
+  "name": "ألوان Prima",
+  "cat": "أقلام وألوان",
+  "img": "images/p121.jpg"
+ },
+ {
+  "id": 122,
+  "name": "ألوان خشب Micro 12 لون",
+  "cat": "أقلام وألوان",
+  "img": "images/p122.jpg"
+ },
+ {
+  "id": 123,
+  "name": "ألوان خشب Techno 12 لون",
+  "cat": "أقلام وألوان",
+  "img": "images/p123.jpg"
+ },
+ {
+  "id": 124,
+  "name": "أقلام كيوت",
+  "cat": "أقلام وألوان",
+  "img": "images/p124.jpg"
+ },
+ {
+  "id": 125,
+  "name": "أقلام رصاص كيوت",
+  "cat": "أقلام وألوان",
+  "img": "images/p125.jpg"
+ }
+];
+const cats=["الكل",...new Set(PRODUCTS.map(p=>p.cat))];
+let cat="الكل";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===cat?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chips.appendChild(b)});
+function render(){
+ const t=q.value.trim();
+ const list=PRODUCTS.filter(p=>(cat==="الكل"||p.cat===cat)&&(!t||p.name.includes(t)||p.cat.includes(t)));
+ document.getElementById('count').textContent=list.length+" منتج";
+ document.getElementById('empty').hidden=list.length>0;
+ grid.innerHTML=list.map(p=>`<article class="card" onclick="openModal(${p.id})"><img loading="lazy" src="${p.img}" alt="${p.name}"><div class="b"><span class="cat">${p.cat}</span><h3>${p.name}</h3><div class="ask">للاستفسار سيب تعليق 💬</div></div></article>`).join('');
+}
+q.addEventListener('input',render);
+function openModal(id){const p=PRODUCTS.find(x=>x.id===id);document.getElementById('mimg').src=p.img;document.getElementById('mname').textContent=p.name;document.getElementById('mcat').textContent=p.cat;document.getElementById('modal').classList.add('open');history.replaceState(null,'','#p'+id)}
+function closeModal(){document.getElementById('modal').classList.remove('open');history.replaceState(null,'',' ')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+render();
+const h=location.hash.match(/#p(\d+)/);if(h)openModal(+h[1]);
+</script>
+</body>
+</html>
